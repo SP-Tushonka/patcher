@@ -1,6 +1,7 @@
 ﻿using PatchClient.Models;
 using PatcherUtils.Model;
-using SharpHDiffPatch.Core;
+using SharpHPatchZ;
+using SharpHPatchZ.Header;
 using System;
 using System.Buffers;
 using System.Collections.Concurrent;
@@ -168,11 +169,13 @@ namespace PatcherUtils
 
             try
             {
-                HDiffPatch patcher = new HDiffPatch();
-                HDiffPatch.LogVerbosity = Verbosity.Quiet;
+                using HDiffInfo info = HPatch.CreateInstance(DeltaFilePath);
+                PatchResult result = HPatch.Patch(info, DeltaFilePath, SourceFilePath, decodedPath);
 
-                patcher.Initialize(DeltaFilePath);
-                patcher.Patch(SourceFilePath, decodedPath, false, default, false, false);
+                if (!result.IsSuccessful)
+                {
+                    throw result.Exception ?? new Exception("Patch failed");
+                }
             }
             catch (Exception ex)
             {
@@ -214,7 +217,7 @@ namespace PatcherUtils
                 return;
             }
 
-            // The parameters we use here are important to allow patch application using the SharpHDiffPatch.Core library, please don't change them
+            // The parameters we use here are important to allow patch application using the SharpHPatchZ library, please don't change them
             using Process hdiff = Process.Start(new ProcessStartInfo
             {
                 FileName = LazyOperations.HDiffPath,
@@ -329,7 +332,7 @@ namespace PatcherUtils
                 return new PatchMessage(message, PatcherExitCode.MissingDir);
             }
 
-            // Only generating needs hdiffz. Applying uses SharpHDiffPatch, so it writes nothing to the temp folder.
+            // Only generating needs hdiffz. Applying uses SharpHPatchZ, so it writes nothing to the temp folder.
             LazyOperations.ExtractResourcesToTempDir();
 
             List<FileInfo> sourceFiles = sourceDir.GetFiles("*", SearchOption.AllDirectories).ToList();
