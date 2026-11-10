@@ -114,6 +114,16 @@
         <Setter Property="BorderBrush" Value="{StaticResource Gray700Brush}" />
         <Setter Property="Foreground" Value="{StaticResource Gray400Brush}" />
     </Style>
+    <!-- Content inherits from the Button, not the presenter, and the TextBlock style above wins over inheritance -->
+    <Style Selector="Button.primary TextBlock">
+        <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Button.primary:disabled TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource Gray500Brush}" />
+    </Style>
+    <Style Selector="Button.primary:disabled PathIcon">
+        <Setter Property="Foreground" Value="{StaticResource Gray500Brush}" />
+    </Style>
 
     <Style Selector="Button.link">
         <Setter Property="Background" Value="Transparent" />
@@ -202,6 +212,9 @@
     <Style Selector="ComboBoxItem:selected">
         <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
         <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+    <Style Selector="ComboBoxItem:disabled TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource Gray500Brush}" />
     </Style>
 
     <Style Selector="CheckBox">
