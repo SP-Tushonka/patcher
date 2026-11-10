@@ -69,7 +69,7 @@ namespace PatchClient.ViewModels
             this.WhenActivated((MultipleDisposable disposables) =>
             {
                 //check if escapefromtarkov.exe is present
-                if(!File.Exists(Path.Join(Directory.GetCurrentDirectory(), "escapefromtarkov.exe")))
+                if(!File.Exists(Path.Join(Directory.GetCurrentDirectory(), "EscapeFromTarkov.exe")))
                 {
                     if (_autoClose)
                     {
